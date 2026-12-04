@@ -43,7 +43,6 @@ def is_good_response(resp):
             and content_type is not None
             and content_type.find('html') > -1)
 
-
 def get_dom(LICHESS_URL):
 
     html = simple_get(LICHESS_URL)
