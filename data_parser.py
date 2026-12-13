@@ -5,7 +5,7 @@ from tqdm.auto import tqdm
 
 os.makedirs("parsed", exist_ok=True)
 TOTAL_GAMES = 20_273_737 # from the lichess.org website
-USED_GAMES = 500_000
+USED_GAMES = 1_000_000
 rows = []
 section = 0
 count = 0
@@ -62,10 +62,5 @@ with open("lichess_db_standard_rated_2018-06.pgn", encoding="utf-8") as pgn:
             "Clocks": clocks
         })
 
-        if len(rows) == 100000:
-            pd.DataFrame(rows).to_parquet(f"parsed/part_{section}.parquet")
-            section += 1
-            rows = []
-
 df = pd.DataFrame(rows)
-df.to_parquet(f"parsed/part_{section}.parquet")
+df.to_parquet("games_with_evals.parquet")

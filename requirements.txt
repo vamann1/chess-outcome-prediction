@@ -1,9 +1,16 @@
-chess
-pandas
-numpy
-sklearn
-seaborn
-matplotlib
-beautifulsoup4
-zstandard
-tqdm
+  # Notebook
+  chess>=1.11
+  pandas>=3.0
+  numpy>=2.0
+  scikit-learn>=1.6                  
+  scipy
+  matplotlib>=3.8
+  seaborn>=0.13
+  pyarrow
+  jupyter
+
+  # data_downloader.py and data_parser.py
+  requests
+  beautifulsoup4
+  zstandard
+  tqdm
