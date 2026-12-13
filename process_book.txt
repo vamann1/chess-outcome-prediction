@@ -1,0 +1,139 @@
+Process book - Chess Outcome Prediction
+
+General resources: lichess.org, python-chess, pandas, seaborn/matplotlib,
+scikit-learn documentation, GeeksforGeeks, Stack Overflow, Reddit, Claude and
+general browsing the web
+
+
+Date of entry: 9 Nov 2026
+
+What I worked on:
+- Chose my topic: predicting the outcome of chess games from Lichess data.
+- Took an initial look at the data (.pgn file).
+- Made the repository (first commit) and described the project in the README.
+
+What I learned:
+- Lichess publishes all its games in an open database, so I have a lot of
+  free data to work with.
+
+Which resources did I use:
+- lichess.org
+
+
+Date of entry: 25 Nov 2026
+
+What I worked on:
+- Downloaded one of the datasets manually and did a first version of
+  preprocessing.
+- Got familiar with what python-chess can do.
+
+What problems I encountered:
+- Some setup problems with Python versions and my environment.
+
+What I learned:
+- How python-chess reads a game from a PGN file and replays its moves on
+  a board.
+
+Which resources did I use:
+- pandas documentation, lichess.org, python-chess documentation
+
+
+Date of entry: 27 Nov 2026
+
+What I worked on:
+- data_downloader.py (downloads and decompresses the lichess file) and
+  data_parser.py (keeps only games with an engine evaluation, saves parquet).
+- First features from the opening (castling, checks, captures, material,
+  pins) and a first model (logistic regression).
+
+What problems I encountered:
+- The data file was too big to load at once.
+- Some bugs in my parsing and feature functions.
+- My first model didn't score well.
+
+What I learned:
+- Only use information known at the moment of prediction. Columns like
+  Termination give away the result.
+- In python-chess you have to parse the move first, then push it.
+- Compare against an "Elo only" baseline instead of judging a score alone.
+
+Which resources did I use:
+- lichess.org, python-chess and scikit-learn documentation, function code
+  from Module 10
+
+
+Date of entry: 4 Dec 2026
+
+What I worked on:
+- EDA on the ratings and Elo difference, looked at a Kaggle notebook and a
+  thesis on chess prediction for ideas
+- Cleaned up the notebook and rewrote the preprocessing (rating bands,
+  openings, game modes)
+- Made the proof of concept presentation, compared an "Elo only" baseline
+  with logistic regression and random forest.
+
+What problems I encountered:
+- Errors from running cells out of order.
+- Some columns leaked the result.
+
+What I learned:
+- What EDA is and why it comes before the model.
+- The thesis had leakage too
+- Restart kernel frequently
+
+Which resources did I use:
+- pandas, seaborn and scikit-learn documentation, Kaggle, GeeksforGeeks,
+  Claude
+
+
+Date of entry: 6 Dec 2026
+
+What I worked on:
+- Found out why my own features looked unimportant, I had the Stockfish
+  evaluation as an input, and my board features carry almost the same
+  information.
+- Decided to use Stockfish only as a benchmark, not as a feature.
+
+What I learned:
+- Permutation importance shows what a feature adds on top of the others,
+  not whether it is relevant.
+
+
+Date of entry: 11 Dec 2026
+
+What I worked on:
+- Fixed my data pipeline and rewrote my feature extraction in my own style.
+- Features are now computed at moves 5, 10, 15, 20 and 25.
+
+What problems I encountered:
+- Some parts of the pipeline leaked information about the result.
+- Feature extraction was slow on the full data.
+
+What I learned:
+- Only keep games that are still being played at move k.
+- Develop/test things out on a sample, then on the full dataframe.
+
+Which resources did I use:
+- python-chess documentation, lichess.org, Claude, GeeksforGeeks
+
+
+Date of entry: 12 Dec 2026
+
+What I worked on:
+- Reworked the feature function because they were taking too much time. Now
+  a game is only parsed once instead of ~20 times.
+- Restructured my models into reusable functions with 5-fold
+  cross-validation.
+- Added gradient boosted trees, which became the best model.
+
+What problems I encountered:
+- bugs because of restructuring
+
+What I learned:
+- ROC AUC is not the same as accuracy, and cross-validation depends less on
+  luck than one train/test split.
+- Boosting builds small trees one after another, each fixing the previous.
+
+Which resources did I use:
+- scikit-learn documentation, Claude
+ 
