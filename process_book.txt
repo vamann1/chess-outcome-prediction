@@ -146,7 +146,7 @@ What I worked on:
 - Code cleanups
 
 What problems I encountered:
-- 
+- Reasoning about the models, the predictions, etc. 
 
 What I learned:
 - How to finish tying up a project into something meaningful.
