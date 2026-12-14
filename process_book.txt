@@ -25,7 +25,7 @@ Date of entry: 25 Nov 2026
 What I worked on:
 - Downloaded one of the datasets manually and did a first version of
   preprocessing.
-- Got familiar with what python-chess can do.
+- Got familiar with what python-chem "ss can do.
 
 What problems I encountered:
 - Some setup problems with Python versions and my environment.
@@ -135,5 +135,22 @@ What I learned:
 - Boosting builds small trees one after another, each fixing the previous.
 
 Which resources did I use:
-- scikit-learn documentation, Claude
+- scikit-learn documentation, pandas
+
+Date of entry: 13 Dec 2026
+
+What I worked on:
+- Full notebook structuring with markdown cells.
+- Interpretations of findings, graphs, putting things in context.
+- Project description rewritten in the README.md
+- Code cleanups
+
+What problems I encountered:
+- 
+
+What I learned:
+- How to finish tying up a project into something meaningful.
+
+Which resources did I use: 
+- GeeksForGeeks, scikit-learn
  

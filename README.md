@@ -23,7 +23,7 @@ Using online games from [lichess.org](https://lichess.org), I describe each game
 1. Run  ```pip install -r requirements.txt``` in your project folder.
 2. Run ```python data_downloader.py``` in your project folder.
 **Warning:** the download is about 6 GB and decompresses to about 43 GB. 
-3. Run ```python data_parser.py``` in your project folder. (~40 minutes)
-5. Open and run `chess-outcome-predictor.ipynb`. The model evaluations can take some time. 
+3. Run ```data_parser.py``` in your project folder. (~40 minutes)
+4. Open and run `chess-outcome-predictor.ipynb`. The model evaluations can take some time. 
 
 **_NOTE:_** I created the data_downloader.py and data_parser.py scripts to future proof the project, because reading directly from a .pgn file takes a lot of time, and I don't want to do that every time I run the notebook.
